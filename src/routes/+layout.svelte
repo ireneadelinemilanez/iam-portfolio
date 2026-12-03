@@ -19,7 +19,7 @@ Use it for headers, footers, and navigation that appear on all pages.
   let { children } = $props();
 </script>
 
-{#if page.data.showHeader !== false}
+{#if page.data.showHeader !== true}
   <SiteHeader />
 {/if}
 

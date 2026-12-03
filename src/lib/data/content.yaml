@@ -1,26 +1,54 @@
 profile:
-  name: IRENE ADELINE MILANEZ
-  tagline: MULTIMEDIA JOURNALIST
-  photo: photos/irene.png
-  photoAlt: 
+  name: IRENE ADELINE MILANEZ IS A MULTIMEDIA JOURNALIST COVERING FOOD, BUSINESS AND THE ECONOMY.
+  tagline:
+  photo: /photos/irene1.png
+  photoAlt:
   email: ireneadeline.milanez@gmail.com
   github: ireneadelinemilanez
   linkedin: irene-adeline-milanez
   instagram: byireneadeline
   bio: |
-    Irene Adeline Milanez is an award winning, Filipino American journalist who shares the stories of underrepresented communities through writing, photography and video. At the Sacramento Bee, they covered the city’s food scene, from historic restaurant closures to craft cannabis edibles. They interned at NBC Bay Area, assisting with “Bay Area Proud,” a weekly segment on local human-interest stories. Milanez is pursuing a multimedia journalism career in business reporting at the Craig Newmark Graduate School of Journalism in New York.
+
+# Article order matters: the first three are featured on the Articles page.
 clips:
+  - slug: Tariffs
+    title: Coffee prices are soaring. But one Bay Area coffee shop is lowering them for the next month
+    image: /photos/tariff.jpg
+    imageAlt: ''
+    description: 'On a menu populated by $6 pour overs and $8.50 experimental drinks, such as raspberry amaretto Italian soda with espresso, a 25 cent discount might not seem like a lot. But for the next six weeks or so, the Crown, a coffee tasting room in Oakland, is knocking a quarter off the price of its drinks — because, it says, you’ve already paid it.'
+    url: https://drive.google.com/file/d/112G90aCzG9V7f0qPC4k5PSpJ8t_WXBGi/view?usp=drive_link
+    body: ''
+
+  - slug: Beer
+    title: Why are so many breweries opening taprooms in San Francisco?
+    image: /photos/beer.jpg
+    imageAlt: ''
+    description: 'Taprooms have spread across San Francisco at a notable clip in recent years, with nearly 20 having opened or been announced since 2020. But the city’s taproom boom is contrary to what’s happening with the beer industry writ large.'
+    url: https://drive.google.com/file/d/1Tkamf0XPkiZcP7Hh5du_smHvioILMKkD/view?usp=drive_link
+    body: ''
+
+  - slug: eggs
+    title: How Bay Area restaurants and bakeries deal with egg price volatility
+    image: /photos/egg.jpg
+    imageAlt: ''
+    description: 'When the price of eggs soared last spring, the owners of popular San Francisco bakery Breadbelly had to make some difficult decisions. They reluctantly raised the price of gyeranppang, a cheesy Korean egg-filled cornbread, and stopped serving egg coffee, a Vietnamese-inspired espresso drink topped with sugar-cured egg foam made from two to three yolks.'
+    url: https://drive.google.com/file/d/1IQuwLh1F6oOkkW33E9HVuI3GImLy_MMt/view?usp=drive_link
+    body: ''
+
+  - slug: labor
+    title: Rodney Strong Vineyards workers announce union effort
+    image: /photos/labor.jpg
+    imageAlt: ''
+    description: 'Outside Rodney Strong Vineyards in Healdsburg, more than 150 production workers and labor advocates marched, chanted and danced with blue-and-white signs to the sound of a Sinaloan brass band. The workers, pacing in front of rows of grapevines during the winery’s annual summer garden party, announced their intent to unionize.'
+    url: https://drive.google.com/file/d/1omK8C-Z8kbRz2xukKJkwm1LSl1HWoU0D/view?usp=drive_link
+    body: ''
+
   - slug: restaurant-costs
     title: Restaurant Costs are Still Sky-High
     image: /photos/suya.jpg
-    imageAlt: Man offers sample to customer at a Brooklyn Suya stall in Bed-Stuy.  
+    imageAlt: Man offers sample to customer at a Brooklyn Suya stall in Bed-Stuy.
     description: Cafés and bars nationwide struggle with the high cost of ingredients from suppy chain issues and inflation. While some restaurants have cut back on menu offerings, many are hesistant to raise prices in fear of losing customers.
     url: https://www.bonappetit.com/story/restaurant-costs-are-still-sky-high?srsltid=AfmBOop1STdImeykC2XeJgG31nKjmJe33tQlUdH_REB6kBR9WFlC-mqs
-    instagramReel:
-    skills:
-      - Photography
-      - Research
-      - National reporting  
     body: |
       I initially reported on this story for the NYCity News Service, focusing on restaurant owners in Bed-Stuy. The story was picked up by Bon Appétit, which expanded the scope to include restaurant owners across the country.
 
@@ -30,11 +58,6 @@ clips:
     imageAlt: Man stocks community fridge with food in Bed-Stuy.
     description: More than 40,000 Bed-Stuy residents who rely on SNAP benefits saw their monthly grocery budgets shrink at the start of November. With food pantries strained and underresourced, mutual aid groups, local government and community-led efforts continue to fill the gaps left by SNAP.
     url: https://www.nycitynewsservice.com/2025/12/15/bed-stuy-mutual-aid-groups-rally-to-feed-neighbors/
-    instagramReel:
-    skills:
-      - Photography
-      - Local reporting 
-      - Research  
     body: |
       I wanted to report on the impact of the November 2025 SNAP cuts on the Bed-Stuy community, and how mutual aid groups and community led efforts filled the gaps made by the federal government.
 
@@ -44,11 +67,6 @@ clips:
     imageAlt: Man shakes hand with audience member at the California State Fair cannabis awards in Sacramento.
     description: While most edibles add flavoring, either artificial or from purees, Ay Papi’s gummies take their profile directly from the cannabis plant. The Whitethorn Rose strain, bred by Huckleberry Hill Farms, is known for its layered floral, savory and fruity aroma.
     url: https://www.sacbee.com/food-drink/restaurants/article310345780.html
-    instagramReel: https://www.instagram.com/reel/DMc-1tTx_h3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==
-    skills:
-      - Photography
-      - Video production
-      - Local reporting   
     body: |
       While covering the California State Fair cannabis awards, as a food reporter I wanted to report on the edibles category and what made one product beat out the rest. I learned about the process of breeding different cannabis strains and how that can impact the flavor profile of edibles.
 
@@ -57,12 +75,7 @@ clips:
     image: /photos/tostada.jpg
     imageAlt: Salmon sashimi tostada at a “smokehouse taqueria” in Elk Grove.
     description: After years in high-end kitchens and corporate catering, one chef has returned to his roots, serving street-style dishes like salmon sashimi tostadas and brisket tacos at a “smokehouse taqueria” in Elk Grove.
-    url: https://www.sacbee.com/food-drink/restaurants/article311452460.html 
-    instagramReel: https://www.instagram.com/reel/DMtSzZmTOvs/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==
-    skills:
-      - Photography
-      - Video production
-      - Local reporting   
+    url: https://www.sacbee.com/food-drink/restaurants/article311452460.html
     body: |
       I wanted to report on new restaurants emerging  in Elk Grove, a suburb of Sacramento that has seen a boom in new independent restaurants. I reported on how the chef’s background in high-end kitchens translated to street-style dishes.
 
@@ -71,11 +84,149 @@ clips:
     image: /photos/cafe.jpg
     imageAlt: Matcha latte in front of a Porsche at a cafe in Sacramento.
     description: After years of traveling the country to serve dumplings at music festivals like Coachella and Head in the Clouds, Drunken Dumpling co-owners Crystal Huynh-Kim and Charley Phung shifted to a business that could keep them in Sacramento with their baby.
-    url: https://www.sacbee.com/food-drink/restaurants/article311452460.html 
-    instagramReel: https://www.instagram.com/reel/DMbpFhePzy7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==
-    skills:
-      - Photography
-      - Video production
-      - Local reporting  
+    url: https://www.sacbee.com/food-drink/restaurants/article311452460.html
     body: |
       At a time where tariffs and supply chain issues have made it difficult for small businesses to source ingredients, this cafe imported directly from farmers.
+
+# Video page items: add one entry per video with its title, Instagram link,
+# poster image, and descriptive alt text.
+video:
+  items:
+    - slug: bunnies-cafe
+      title: Pet adorable bunnies at this San Francisco cafe
+      url: 'https://www.instagram.com/reel/Davj1XopPAY/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=='
+      poster: /photos/bunny.png
+      posterAlt: ''
+    - slug: jollibee-opening
+      title: This family camped out to be the first to eat at Jollibee
+      url: 'https://www.instagram.com/reel/DbezDavKs1s/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=='
+      poster: /photos/jollibee.png
+      posterAlt: ''
+    - slug: boba-chains
+      title: Ranking the most popular boba chains
+      url: 'https://www.instagram.com/reel/DcEYDzFv0J4/?utm_source=ig_web_copy_link&hvrq=NTc4MTIwNjQ2YQ=='
+      poster: /photos/boba.png
+      posterAlt: ''
+    - slug: food-festival-andrew-zimmern
+      title: Food festival survival guide from Andrew Zimmern
+      url: 'https://www.instagram.com/reel/DfFVwjRqYF-/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=='
+      poster: /photos/zimmern.png
+      posterAlt: ''
+    - slug: katz-deli-advice
+      title: Advice from random people in line at Katz Deli
+      url: 'https://www.instagram.com/reel/DfCkOaWK6e-/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=='
+      poster: /photos/katz.png
+      posterAlt: ''
+    - slug: salted-egg-yolk-scallops
+      title: This restaurant serves salted egg yolk scallops
+      url: 'https://www.instagram.com/reel/DfkJf1Aqhck/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=='
+      poster: /photos/scallop.png
+      posterAlt: ''
+
+# Photo galleries appear on the page in this order.
+# Add another object to "galleries" for each new collection.
+# Each photo needs a base-path-aware src, alt text, and an optional caption/credit.
+# Use layout: "grid" for a photo grid or "slideshow" for a bounded slideshow.
+# Leave src blank for entries you plan to add later.
+# Optional slideshow settings: height and width (for example, 36rem and 100%).
+photo:
+  galleries:
+    - title: 'Brooklyn mutual aid groups rally to feed neighbors'
+      description: ''
+      layout: slideshow
+      height: 36rem
+      width: 100%
+      photos:
+        - src: /photos/snap.jpg
+          alt: Man stocks community fridge with food in Bed-Stuy.
+          caption: Civil rights lawyer Stephan Keegan restocks the 1 Pulaski Community Fridge with tomatoes and other fresh produce.
+          credit: ''
+        - src: /photos/snap5.jpg
+          alt: 
+          caption: A long line forms at Open Door Family Life Center in Bed-Stuy.
+          credit: ''
+        - src: /photos/snap3.jpg
+          alt:
+          caption: Bed-Stuy Strong volunteers offered free milk, flour packets and fresh produce after SNAP benefits were delayed.
+          credit: ''
+        - src: /photos/snap2.jpg
+          alt: 
+          caption: Bed-Stuy residents bundled in puffer jackets line up for Bed-Stuy Strong’s food distribution at Herbert Von King Park.
+          credit: ''
+        - src: /photos/snap1.jpg
+          alt: 
+          caption: A Bed-Stuy resident receives kale from Bed-Stuy Strong’s food distribution while snow sprinkles at Herbert Von King Park.
+          credit:
+        - src: /photos/snap4.jpg
+          alt: 
+          caption: New York City Councilmember Chi Osse hands out chicken and pork at Restoration Plaza.
+          credit: ''
+    - title: 'Zohran Mamdani celebrates first 100 days'
+      description: ''
+      layout: slideshow
+      height: 36rem
+      width: 100%
+      photos:
+        - src: /photos/100m4.jpg
+          alt: 
+          caption: Zohran Mamdani speaks in Maspeth, Queens, sharing his administration’s progress on campaign promises, as well as the work needed to continue. 
+        - src: /photos/100m1.jpg
+          alt: 
+          caption: Woman holds sign celebrating the city’s first subsidized grocery store in East Harlem to bring prices down.
+        - src: /photos/100m2.jpg
+          alt: 
+          caption: Attendees near the front of the stage smile and pull out their phones to photograph Senator Bernie Sanders arriving on stage.
+        - src: /photos/100m3.jpg
+          alt: 
+          caption: Sanders congratulates Mamdani on his progress. 
+    - title: 'NYC 2025 mayoral election'
+      description: ''
+      layout: slideshow
+      height: 36rem
+      width: 100%
+      photos:
+        - src: /photos/election4.jpg
+          alt: 
+          caption: Rashida Bell-Thomas says she voted for Zohran Mamdani in Harlem.
+        - src: /photos/election1.jpg
+          alt: 
+          caption: A steady trickle of voters cast their ballots. 
+        - src: /photos/election2.jpg
+          alt: 
+          caption: Harlem residents vote at ​​PS 154.
+        - src: /photos/election3.jpg
+          alt: 
+          caption: Hallie Friedman canvasses for Zohran Mamdani in Harlem.
+    - title: 'Sacramento food and drink'
+      description: ''
+      layout: slideshow
+      height: 36rem
+      width: 100%
+      photos:
+        - src: /photos/tostada.jpg
+          alt: Salmon sashimi tostada at a “smokehouse taqueria” in Elk Grove.
+          caption: A salmon sashimi tostada at a “smokehouse taqueria” in Elk Grove.
+          credit: ''
+        - src: /photos/cafe.jpg
+          alt: Matcha latte in front of a Porsche at a cafe in Sacramento.
+          caption: Matcha latte in front of a Porsche at a cafe in Sacramento.
+          credit: ''
+
+# Independent About page content. This is intentionally separate from profile.
+# Add the resume link here when ready. Use a leading slash for a local asset.
+about:
+  title:
+  introduction: Irene Adeline Milanez is an award-winning, multimedia journalist who reports on food, business and the economy.
+  photoAlt: ''
+  # Put each additional paragraph in its own list item.
+  # Example:
+  # paragraphs:
+  #   - First paragraph text.
+  #   - Second paragraph text.
+  paragraphs:
+    - Milanez is currently a video producer for Shut Up n’ Eat, an independent food media startup, creating short-form content for Instagram and YouTube.
+    - They recently interned at the San Francisco Chronicle, where they reported on broader cultural and financial developments through food and hospitality. Their reporting made complicated economic issues easy to understand and relevant to local readers.
+    - Previously, they reported on Sacramento’s food scene at The Sacramento Bee and assisted NBC Bay Area’s Bay Area Proud, a weekly segment highlighting local human-interest stories. Their work has also appeared in Bon Appétit and the New York City News Service.
+    - They are pursuing a master’s degree in business and economics journalism, with a specialization in data reporting, at the Craig Newmark Graduate School of Journalism at the City University of New York.
+  photo: '/photos/irene.png'
+  resume: 'https://drive.google.com/file/d/1ehz8HZ39YNhxI3yEvFemU-Aqdt6SZ2Kn/view?usp=sharing'

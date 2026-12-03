@@ -2,8 +2,7 @@
   SiteHeader.stories.svelte
 
   Stories for the SiteHeader component.
-  SiteHeader displays the NYCity News Service masthead with an animated gradient
-  background and optional navigation links.
+  SiteHeader displays the portfolio masthead and section navigation.
 
   Props:
   - navLinks: Array of { href, label } objects for navigation items
@@ -42,8 +41,8 @@
   args={{
     navLinks: [
       {
-        href: 'https://www.nycitynewsservice.com/nycns_topics/education/',
-        label: 'Education',
+        href: '/articles',
+        label: 'Articles',
       },
     ],
   }}

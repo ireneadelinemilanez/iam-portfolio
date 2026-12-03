@@ -6,13 +6,21 @@ import SiteFooter from '$lib/components/Layout/SiteFooter.svelte';
 describe('SiteHeader', () => {
   it('renders the logo', () => {
     render(SiteHeader);
-    expect(screen.getByLabelText('NYCity News Service')).toBeTruthy();
+    expect(screen.getByLabelText('IRENE ADELINE MILANEZ')).toBeTruthy();
   });
 
-  it('renders default navigation links', () => {
-    render(SiteHeader);
-    expect(screen.getByText('Arts & Culture')).toBeTruthy();
-    expect(screen.getByText('Politics')).toBeTruthy();
+  it('renders default navigation links to the portfolio sections', () => {
+    const { container } = render(SiteHeader);
+    const links = [...container.querySelectorAll('.nav-link')];
+
+    expect(
+      links.map((link) => [link.textContent, link.getAttribute('href')])
+    ).toEqual([
+      ['Articles', '/articles'],
+      ['Video', '/video'],
+      ['Photo', '/photo'],
+      ['About', '/about'],
+    ]);
   });
 
   it('renders custom navigation links', () => {

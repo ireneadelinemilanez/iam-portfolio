@@ -1,9 +1,9 @@
 <!--
 @component
-PhotoSlide.svelte — A full-bleed photo slide with a gradient caption overlay.
+PhotoSlide.svelte — A photo slide with an optional caption-below layout.
 
-Renders an image that fills the viewport with object-fit: cover. A gradient
-overlay at the bottom displays the title, caption, and photo credit.
+By default, displays a story image with a gradient overlay. Set captionBelow
+for an uncropped image with its caption below it.
 
 USAGE EXAMPLE:
 <PhotoSlide photo={{
@@ -18,16 +18,23 @@ USAGE EXAMPLE:
 
   let {
     photo, // Object with filename, title, caption, and credit
+    captionBelow = false,
   } = $props();
 </script>
 
-<div class="slide" data-slide data-photo>
+<div class="slide" class:caption-below={captionBelow} data-slide data-photo>
   <img src="{base}/photos/{photo.filename}" alt={photo.title} />
   <div class="caption">
     <div class="caption-inner">
-      <h2>{photo.title}</h2>
-      <p>{photo.caption}</p>
-      <span class="credit">{photo.credit}</span>
+      {#if !captionBelow}
+        <h2>{photo.title}</h2>
+      {/if}
+      {#if photo.caption}
+        <p>{photo.caption}</p>
+      {/if}
+      {#if !captionBelow && photo.credit}
+        <span class="credit">{photo.credit}</span>
+      {/if}
     </div>
   </div>
 </div>
@@ -115,5 +122,38 @@ USAGE EXAMPLE:
     @container (min-width: 768px) {
       font-size: 0.8125rem;
     }
+  }
+
+  .slide.caption-below {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    background: var(--color-white);
+  }
+
+  .slide.caption-below img {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+
+  .slide.caption-below .caption {
+    position: static;
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-white);
+    color: var(--color-text);
+  }
+
+  .slide.caption-below .caption-inner {
+    max-width: none;
+  }
+
+  .slide.caption-below .caption p {
+    margin: 0;
+    font-size: var(--font-size-base);
+    line-height: var(--leading-relaxed);
+    opacity: 1;
   }
 </style>

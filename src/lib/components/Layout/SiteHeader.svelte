@@ -1,37 +1,27 @@
 <!--
 @component
-SiteHeader.svelte — NYCity News Service Style Header
+SiteHeader.svelte —Irene Adeline Milanez Portfolio Header
 -->
 <script>
+  import { base } from '$app/paths';
+
   let {
     navLinks = [
       {
-        label: 'Arts & Culture',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/arts-culture/',
+        label: 'Articles',
+        href: `${base}/articles`,
       },
       {
-        label: 'Business',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/business/',
+        label: 'Video',
+        href: `${base}/video`,
       },
       {
-        label: 'Education',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/education/',
+        label: 'Photo',
+        href: `${base}/photo`,
       },
       {
-        label: 'Environment',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/environment/',
-      },
-      {
-        label: 'Health',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/health/',
-      },
-      {
-        label: 'Housing',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/housing/',
-      },
-      {
-        label: 'Politics',
-        href: 'https://www.nycitynewsservice.com/nycns_topics/politics/',
+        label: 'About',
+        href: `${base}/about`,
       },
     ],
   } = $props();
@@ -41,16 +31,10 @@ SiteHeader.svelte — NYCity News Service Style Header
   <!-- Compact masthead with logo left and nav right -->
   <div class="masthead-wrapper">
     <div class="masthead">
-      <a
-        href="https://www.nycitynewsservice.com/"
-        class="logo"
-        aria-label="NYCity News Service"
-      >
+      <a href="{base}/" class="logo" aria-label="IRENE ADELINE MILANEZ">
         <!-- Compact HTML/CSS Logo with thin white border -->
         <span class="logo-text">
-          <span class="logo-nycity">NYCITY</span><span class="logo-news-service"
-            >News Service</span
-          >
+          <span class="logo-news-service">IRENE ADELINE MILANEZ</span>
         </span>
       </a>
 
@@ -77,36 +61,17 @@ SiteHeader.svelte — NYCity News Service Style Header
     border-bottom: 0px solid var(--color-accent);
     box-shadow: 0 2px 4px var(--color-shadow);
   }
-
-  /* Full-width blue background with animated dark-to-light gradient */
   .masthead-wrapper {
-    background: linear-gradient(
-      90deg,
-      var(--color-cuny-blue-dark) 0%,
-      var(--color-accent) 50%,
-      var(--color-cuny-blue-light) 100%
-    );
-    background-size: 200% 100%;
-    animation: gradient-sweep 6s ease-in-out infinite;
+    background: var(--color-accent);
   }
 
-  @keyframes gradient-sweep {
-    0% {
-      background-position: 0% 0%;
-    }
-    50% {
-      background-position: 100% 0%;
-    }
-    100% {
-      background-position: 0% 0%;
-    }
-  }
-
-  /* Compact Masthead - Mobile: centered */
+  /* Stack the masthead and navigation on small screens. */
   .masthead {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--spacing-xxs);
     padding: var(--spacing-xs) var(--spacing-sm);
     max-width: var(--max-width-wide);
     margin: 0 auto;
@@ -124,14 +89,13 @@ SiteHeader.svelte — NYCity News Service Style Header
   .logo-text {
     display: inline-flex;
     align-items: stretch;
-    border: 1px solid var(--color-white);
   }
 
   .logo-nycity {
     background-color: var(--color-white);
     color: var(--color-accent);
     font-family: var(--font-sans);
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-base);
     font-weight: var(--font-weight-extrabold);
     padding: var(--logo-padding-mobile);
     letter-spacing: var(--letter-spacing-wide);
@@ -143,29 +107,34 @@ SiteHeader.svelte — NYCity News Service Style Header
   .logo-news-service {
     color: var(--color-white);
     font-family: var(--font-sans);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-light);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-extrabold);
     padding: var(--logo-padding-mobile);
     letter-spacing: var(--letter-spacing-tight);
     display: flex;
     align-items: center;
   }
 
-  /* Navigation - hidden on mobile */
   .main-nav {
-    display: none;
+    display: flex;
+    align-items: center;
   }
 
   .nav-list {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
     list-style: none;
-    gap: var(--spacing-md);
+    gap: var(--spacing-xxs) var(--spacing-xs);
     margin: 0;
     padding: 0;
   }
 
   .nav-link {
+    display: inline-flex;
+    min-height: var(--spacing-xl);
+    align-items: center;
+    padding: 0 var(--spacing-xxs);
     color: var(--color-white);
     text-decoration: none;
     font-family: var(--font-sans);
@@ -183,10 +152,17 @@ SiteHeader.svelte — NYCity News Service Style Header
     text-decoration: none;
   }
 
-  /* Desktop styles - show nav, space-between layout, larger logo */
+  .nav-link:focus-visible {
+    outline: var(--border-width-accent) solid var(--color-white);
+    outline-offset: 0;
+  }
+
+  /* Desktop styles - place navigation beside the logo. */
   @include desktop {
     .masthead {
+      flex-direction: row;
       justify-content: space-between;
+      gap: var(--spacing-md);
       padding: var(--font-size-xs) var(--spacing-md);
     }
 
@@ -200,9 +176,9 @@ SiteHeader.svelte — NYCity News Service Style Header
       padding: var(--logo-padding-desktop);
     }
 
-    .main-nav {
-      display: flex;
-      align-items: center;
+    .nav-list {
+      flex-wrap: nowrap;
+      gap: var(--spacing-md);
     }
   }
 </style>

@@ -6,12 +6,20 @@ Renders a single list item with a link, optional external behavior,
 and an icon snippet.
 -->
 <script>
-  let { href = '', label = '', external = false, icon = null } = $props();
+  let {
+    href = '',
+    label = '',
+    external = false,
+    icon = null,
+    iconOnly = false,
+  } = $props();
 </script>
 
 <li class="contact-item">
   <a
     {href}
+    aria-label={iconOnly ? label : undefined}
+    class:icon-only={iconOnly}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener' : undefined}
   >
@@ -19,7 +27,9 @@ and an icon snippet.
       {@const Icon = icon}
       <Icon />
     {/if}
-    <span>{label}</span>
+    {#if !iconOnly}
+      <span>{label}</span>
+    {/if}
   </a>
 </li>
 
@@ -31,7 +41,6 @@ and an icon snippet.
     text-decoration: none;
     color: var(--color-text);
     font-size: var(--font-size-sm);
-    border: var(--border-width-thin) solid var(--color-border);
     background: var(--color-white);
     padding: var(--spacing-xxs) var(--spacing-xs);
     transition: var(--transition-color);
@@ -39,6 +48,17 @@ and an icon snippet.
     &:hover {
       color: var(--color-accent);
       border-color: var(--color-accent);
+    }
+  }
+
+  .contact-item a.icon-only {
+    background: transparent;
+    color: var(--color-white);
+    padding: var(--spacing-xs);
+
+    &:hover {
+      background: transparent;
+      color: var(--color-white);
     }
   }
 

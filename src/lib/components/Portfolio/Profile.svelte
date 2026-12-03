@@ -20,6 +20,7 @@ Next, I'm exploring machine learning tools for document analysis."
 />
 -->
 <script>
+  import { base } from '$app/paths';
   import Image from '$lib/components/Media/Image.svelte';
   import IconEmail from '$lib/components/Icons/IconEmail.svelte';
   import IconGitHub from '$lib/components/Icons/IconGitHub.svelte';
@@ -28,12 +29,21 @@ Next, I'm exploring machine learning tools for document analysis."
   import ProfileContactLink from './ProfileContactLink.svelte';
   import ProfileBio from './ProfileBio.svelte';
 
-  let { name, tagline, photo, photoAlt, email, github, linkedin, instagram, bio } =
-    $props();
+  let {
+    name,
+    tagline,
+    photo,
+    photoAlt,
+    email,
+    github,
+    linkedin,
+    instagram,
+    bio,
+  } = $props();
 
   const contacts = $derived(
     [
-      instagram  
+      instagram
         ? {
             href: `https://www.instagram.com/${instagram}`,
             label: 'Instagram',
@@ -49,7 +59,7 @@ Next, I'm exploring machine learning tools for document analysis."
             icon: IconLinkedIn,
           }
         : null,
-    email
+      email
         ? {
             href: `mailto:${email}`,
             label: 'Email',
@@ -57,15 +67,15 @@ Next, I'm exploring machine learning tools for document analysis."
             icon: IconEmail,
           }
         : null,
-     github
+      github
         ? {
             href: `https://github.com/${github}`,
             label: 'GitHub',
             external: true,
             icon: IconGitHub,
           }
-        : null,  
-    ].filter(Boolean) 
+        : null,
+    ].filter(Boolean)
   );
 </script>
 
@@ -73,6 +83,10 @@ Next, I'm exploring machine learning tools for document analysis."
   <div class="profile-hero">
     <div class="hero-copy">
       <h1>{name}</h1>
+      <nav class="profile-actions" aria-label="Main sections">
+        <a class="profile-button" href={`${base}/about`}>ABOUT ME</a>
+        <a class="profile-button" href={`${base}/articles`}>MY WORK</a>
+      </nav>
       {#if tagline}
         <p class="tagline">{tagline}</p>
       {/if}
@@ -103,24 +117,24 @@ Next, I'm exploring machine learning tools for document analysis."
   @use '$lib/styles' as *;
 
   .profile {
-    border-top: calc(var(--border-width-accent) * 1) solid var(--color-accent);
+    border-top: calc(var(--border-width-accent) * 0) solid var(--color-accent);
     margin-bottom: var(--spacing-xl);
     padding: var(--spacing-md) 0;
   }
 
   .profile-hero {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-md);
+    align-items: center;
 
     @include tablet {
       grid-template-columns: minmax(0, 1fr) var(--max-width-image-small);
-      align-items: start;
     }
   }
 
   h1 {
-    font-size: clamp(3.25rem, 7vw, 4.25rem);
-    line-height: var(--leading-tight);
+    font-size: clamp(2.25rem, 7vw, 3rem);
     margin: 0;
     letter-spacing: var(--letter-spacing-tight);
     margin-bottom: var(--spacing-xxs);
@@ -139,11 +153,46 @@ Next, I'm exploring machine learning tools for document analysis."
     font-family: var(--font-sans);
   }
 
+  .profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) 0;
+  }
+
+  .profile-button {
+    display: inline-block;
+    min-width: 8 rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: var(--border-width-divider) solid var(--color-accent);
+    background-color: var(--color-white);
+    color: var(--color-accent);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--color-white);
+      background-color: var(--color-accent);
+      color: var(--color-white);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-accent) solid var(--color-accent);
+      outline-offset: var(--spacing-xxs);
+    }
+  }
+
   .hero-photo-wrap {
-    border: 3px solid var(--color-accent);
+    justify-self: center;
 
     @include mobile {
       max-width: var(--max-width-image-small);
+    }
+
+    @include tablet {
+      justify-self: end;
     }
   }
 

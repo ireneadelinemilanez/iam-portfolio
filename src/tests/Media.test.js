@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import Image from '$lib/components/Media/Image.svelte';
+import PhotoGallery from '$lib/components/Media/PhotoGallery.svelte';
 
 describe('Image', () => {
   it('renders an image with alt text', () => {
@@ -54,5 +55,63 @@ describe('Image', () => {
     const img = screen.getByAltText('Local');
     // Our mock returns the path unchanged
     expect(img.getAttribute('src')).toBe('/images/local.jpg');
+  });
+});
+
+describe('PhotoGallery', () => {
+  it('renders a gallery title and responsive photo grid', () => {
+    const { container } = render(PhotoGallery, {
+      props: {
+        title: 'Food Reporting',
+        photos: [
+          { src: '/one.jpg', alt: 'First photo', caption: 'First caption' },
+          { src: '/two.jpg', alt: 'Second photo', caption: 'Second caption' },
+        ],
+      },
+    });
+
+    expect(
+      screen.getByRole('heading', { name: 'Food Reporting' })
+    ).toBeTruthy();
+    expect(
+      container.querySelectorAll('.gallery-grid .image-figure')
+    ).toHaveLength(2);
+  });
+
+  it('renders description, captions, and credits', () => {
+    render(PhotoGallery, {
+      props: {
+        title: 'New York',
+        description: 'Scenes from several reporting assignments.',
+        photos: [
+          {
+            src: '/one.jpg',
+            alt: 'Street scene',
+            caption: 'A street market',
+            credit: 'Photo by Irene Adeline Milanez',
+          },
+        ],
+      },
+    });
+
+    expect(
+      screen.getByText('Scenes from several reporting assignments.')
+    ).toBeTruthy();
+    expect(screen.getByText('A street market')).toBeTruthy();
+    expect(screen.getByText('Photo by Irene Adeline Milanez')).toBeTruthy();
+  });
+
+  it('does not render entries with blank image paths', () => {
+    const { container } = render(PhotoGallery, {
+      props: {
+        title: 'Coming Soon',
+        photos: [
+          { src: '', alt: 'Blank photo', caption: 'Not ready yet' },
+          { src: '/ready.jpg', alt: 'Ready photo' },
+        ],
+      },
+    });
+
+    expect(container.querySelectorAll('.image-figure')).toHaveLength(1);
   });
 });

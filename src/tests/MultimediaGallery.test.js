@@ -65,6 +65,17 @@ describe('PhotoSlide', () => {
     expect(screen.getByText('Photo by Jane Doe')).toBeTruthy();
   });
 
+  it('can show only the caption below the image', () => {
+    const { container } = render(PhotoSlide, {
+      props: { photo, captionBelow: true },
+    });
+
+    expect(container.querySelector('.slide.caption-below')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Morning Rush' })).toBeNull();
+    expect(screen.getByText('Commuters pack the platform.')).toBeTruthy();
+    expect(screen.queryByText('Photo by Jane Doe')).toBeNull();
+  });
+
   it('has data-slide and data-photo attributes', () => {
     const { container } = render(PhotoSlide, { props: { photo } });
     const slide = container.querySelector('[data-slide]');

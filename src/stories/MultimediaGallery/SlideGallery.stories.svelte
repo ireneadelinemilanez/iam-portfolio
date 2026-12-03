@@ -25,6 +25,20 @@
     parameters: {
       layout: 'fullscreen',
     },
+    argTypes: {
+      height: {
+        control: 'text',
+        description: 'Gallery height, such as 36rem or 100dvh',
+      },
+      width: {
+        control: 'text',
+        description: 'Gallery width, such as 100% or 48rem',
+      },
+      label: {
+        control: 'text',
+        description: 'Accessible name for the gallery region',
+      },
+    },
   });
 </script>
 

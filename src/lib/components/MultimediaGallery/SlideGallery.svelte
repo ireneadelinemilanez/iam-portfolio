@@ -20,20 +20,25 @@ USAGE EXAMPLE:
 </SlideGallery>
 -->
 <script>
-  let { children } = $props();
+  let {
+    children,
+    height = '100dvh',
+    width = '100%',
+    label = 'Slide gallery',
+    background = 'black',
+    controlsBelow = false,
+  } = $props();
 
   let currentSlide = $state(0);
   let totalSlides = $state(0);
   let galleryEl;
 
   $effect(() => {
-    if (typeof window === 'undefined' || !galleryEl) {
+    if (!galleryEl) {
       return;
     }
 
     totalSlides = galleryEl.querySelectorAll('[data-slide]').length;
-    window.addEventListener('keydown', handleKeydown);
-    return () => window.removeEventListener('keydown', handleKeydown);
   });
 
   function goNext() {
@@ -47,37 +52,45 @@ USAGE EXAMPLE:
       currentSlide--;
     }
   }
-
-  function handleKeydown(event) {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      goNext();
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      goPrev();
-    }
-  }
 </script>
 
-<div class="gallery-wrapper">
-  <div class="gallery" bind:this={galleryEl}>
-    <div
-      class="slides-track"
-      style="transform: translateX(-{currentSlide * 100}%)"
-    >
-      {@render children()}
-    </div>
+<div
+  class="gallery-wrapper"
+  class:light={background !== 'black'}
+  style:height
+  style:width
+  style:background
+>
+  <div
+    class="gallery"
+    class:controls-below={controlsBelow}
+    bind:this={galleryEl}
+    role="region"
+    aria-label={label}
+  >
+    <div class="slides-viewport">
+      <div
+        class="slides-track"
+        style="transform: translateX(-{currentSlide * 100}%)"
+      >
+        {@render children()}
+      </div>
 
-    <button
-      class="tap-zone tap-prev"
-      onclick={goPrev}
-      aria-label="Previous slide"
-    >
-      <span class="arrow-hint">‹</span>
-    </button>
-    <button class="tap-zone tap-next" onclick={goNext} aria-label="Next slide">
-      <span class="arrow-hint">›</span>
-    </button>
+      <button
+        class="tap-zone tap-prev"
+        onclick={goPrev}
+        aria-label="Previous slide"
+      >
+        <span class="arrow-hint">‹</span>
+      </button>
+      <button
+        class="tap-zone tap-next"
+        onclick={goNext}
+        aria-label="Next slide"
+      >
+        <span class="arrow-hint">›</span>
+      </button>
+    </div>
 
     {#if totalSlides > 1}
       <div class="dots" aria-label="Slide indicators">
@@ -98,13 +111,18 @@ USAGE EXAMPLE:
   @use '../../styles' as *;
 
   .gallery-wrapper {
-    height: 100dvh;
-    background: black;
+    max-width: 100%;
     container-type: inline-size;
     overflow: hidden;
   }
 
   .gallery {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .slides-viewport {
     position: relative;
     height: 100%;
     overflow: hidden;
@@ -153,9 +171,9 @@ USAGE EXAMPLE:
     display: none;
     font-size: 2rem;
     color: white;
-    opacity: 0;
+    opacity: 100;
     transition: opacity 0.2s ease;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
     pointer-events: none;
     user-select: none;
 
@@ -185,6 +203,21 @@ USAGE EXAMPLE:
     z-index: 5;
   }
 
+  .gallery.controls-below {
+    height: auto;
+    overflow: visible;
+  }
+
+  .controls-below .slides-viewport,
+  .controls-below .slides-track {
+    height: auto;
+  }
+
+  .controls-below .dots {
+    position: static;
+    padding: var(--spacing-sm) 0;
+  }
+
   .dot {
     width: 8px;
     height: 8px;
@@ -196,6 +229,19 @@ USAGE EXAMPLE:
 
   .dot.active {
     opacity: 1;
+    background: var(--color-accent);
+  }
+
+  .gallery-wrapper.light .arrow-hint {
+    color: var(--color-dark);
+    text-shadow: none;
+  }
+
+  .gallery-wrapper.light .dot {
+    background: var(--color-medium-gray);
+  }
+
+  .gallery-wrapper.light .dot.active {
     background: var(--color-accent);
   }
 </style>

@@ -12,7 +12,7 @@
    =========================================== */
 :root {
   /* NYCity News Service Colors */
-  --color-accent: #476418; /* CUNY Blue (PMS 286) */
+  --color-accent: #476418;
   --color-dark: #1a1a1a;
   --color-text: #333333;
   --color-white: #ffffff;
@@ -27,8 +27,7 @@
 
   /* Typography */
   --font-serif: 'Georgia', serif;
-  --font-sans:
-    'Futura','Helvetica Neue', sans-serif;
+  --font-sans: 'Futura', 'Helvetica Neue', sans-serif;
 
   /* Root Font Sizes */
   --font-size-root: 16px;
@@ -176,7 +175,6 @@ h1 {
   font-size: var(--font-size-6xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-accent);
-
 }
 
 h2 {

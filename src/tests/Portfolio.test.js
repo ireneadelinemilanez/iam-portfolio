@@ -1,11 +1,108 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/svelte';
+import { describe, it, expect, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/svelte';
+import ContactSection from '$lib/components/Portfolio/ContactSection.svelte';
 import Profile from '$lib/components/Portfolio/Profile.svelte';
+
+describe('ContactSection', () => {
+  it('copies the email and displays social links', async () => {
+    const originalClipboard = Object.getOwnPropertyDescriptor(
+      navigator,
+      'clipboard'
+    );
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      render(ContactSection, {
+        props: {
+          email: 'irene@example.com',
+          github: 'irene',
+          linkedin: 'irene-milanez',
+          instagram: 'byirene',
+        },
+      });
+
+      const contactHeading = screen.getByRole('heading', {
+        name: 'CONTACT ME!',
+      });
+      expect(
+        contactHeading.nextElementSibling.classList.contains('social-links')
+      ).toBe(true);
+
+      const instagramLink = screen.getByRole('link', { name: 'Instagram' });
+      expect(instagramLink.getAttribute('href')).toBe(
+        'https://www.instagram.com/byirene'
+      );
+      expect(instagramLink.getAttribute('aria-label')).toBe('Instagram');
+      expect(instagramLink.querySelector('span')).toBeNull();
+      expect(
+        screen.getByRole('link', { name: 'LinkedIn' }).getAttribute('href')
+      ).toBe('https://linkedin.com/in/irene-milanez');
+      expect(
+        screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')
+      ).toBe('https://github.com/irene');
+
+      await fireEvent.click(screen.getByRole('button', { name: 'Copy email' }));
+
+      expect(writeText).toHaveBeenCalledWith('irene@example.com');
+      expect(screen.getByRole('status').textContent).toBe(
+        'Email copied to clipboard.'
+      );
+    } finally {
+      if (originalClipboard) {
+        Object.defineProperty(navigator, 'clipboard', originalClipboard);
+      } else {
+        delete navigator.clipboard;
+      }
+    }
+  });
+
+  it('explains how to copy the email when clipboard access fails', async () => {
+    const originalClipboard = Object.getOwnPropertyDescriptor(
+      navigator,
+      'clipboard'
+    );
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('Unavailable')) },
+    });
+
+    try {
+      render(ContactSection, { props: { email: 'irene@example.com' } });
+
+      await fireEvent.click(screen.getByRole('button', { name: 'Copy email' }));
+
+      expect(screen.getByRole('status').textContent).toContain(
+        'Select the address above'
+      );
+    } finally {
+      if (originalClipboard) {
+        Object.defineProperty(navigator, 'clipboard', originalClipboard);
+      } else {
+        delete navigator.clipboard;
+      }
+    }
+  });
+});
 
 describe('Profile', () => {
   it('renders the name as a heading', () => {
     render(Profile, { props: { name: 'Max Eastman' } });
     expect(screen.getByRole('heading', { name: 'Max Eastman' })).toBeTruthy();
+  });
+
+  it('renders links to the About and Articles pages', () => {
+    render(Profile, { props: { name: 'Max Eastman' } });
+
+    expect(
+      screen.getByRole('link', { name: 'ABOUT ME' }).getAttribute('href')
+    ).toBe('/about');
+    expect(
+      screen.getByRole('link', { name: 'MY WORK' }).getAttribute('href')
+    ).toBe('/articles');
   });
 
   it('renders the tagline when provided', () => {
